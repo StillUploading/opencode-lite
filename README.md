@@ -3,7 +3,7 @@
 ![Release](https://img.shields.io/github/v/release/StillUploading/opencode-lite?label=release)
 ![License](https://img.shields.io/github/license/StillUploading/opencode-lite)
 ![Platform](https://img.shields.io/badge/platform-linux%20x64-lightgrey)
-![Built with Bun](https://img.shields.io/badge/built%20with-Bun%201.4.4-black)
+![Built with Bun](https://img.shields.io/badge/built%20with-Bun%201.4.2-black)
 
 A lightweight, portable fork of [OpenCode](https://github.com/anomalyco/opencode), focused on the terminal: TUI + local server.
 
@@ -37,13 +37,13 @@ mkdir -p opencode-lite && tar -xzf opencode-lite-linux-x64.tar.gz -C opencode-li
 ./opencode-lite/opencode-lite /path/to/project
 ```
 
-The v0.1.1 binary is ~163 MB uncompressed (~67 MB compressed), built with Bun 1.4.4 without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
+The next binary is ~116 MB uncompressed, built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
 
 Compatibility: Linux x64 glibc.
 
 ## Development
 
-Requirements: [Bun 1.4.4](https://bun.sh) and Git.
+Requirements: [Bun 1.4.4+](https://bun.sh) and Git.
 
 ```bash
 bun install
@@ -53,7 +53,7 @@ bun run check              # lint + typecheck
 bun run release:build      # build local release archive in dist/release
 ```
 
-For reproducible small binaries, build with Bun 1.4.4 (or set `BUN_COMPILE_EXECUTABLE=/path/to/bun-1.4.4`). The build uses `OPENCODE_VERSION=2.7.0`, `OPENCODE_CHANNEL=latest`, `--single --skip-web-ui`, sourcemaps off, and bytecode off.
+For reproducible small binaries, the release script downloads/uses Bun 1.4.2 as compiled runtime (or set `BUN_COMPILE_EXECUTABLE=/path/to/bun-1.4.2`). The build uses `OPENCODE_VERSION=2.7.0`, `OPENCODE_CHANNEL=latest`, `--single --skip-web-ui`, sourcemaps off, and bytecode off.
 
 ## Naming and isolation
 
@@ -88,7 +88,7 @@ Log files are ignored by Git (`*.log`, `log/`, `logs/`). Do not commit `.opencod
 
 Kept: terminal UI, local server, agent/session engine, OpenCode/OpenAI/Anthropic providers (+ compatible), essential tools, MCP support, Code Mode (still present for now).
 
-Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds.
+Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds, Storybook, fff accelerator, embedded persistent PTY daemon, Photon image resizer, process-daemon build tooling.
 
 ## Status
 

@@ -34,6 +34,7 @@ const skipInstall = process.argv.includes("--skip-install")
 const skipWebUi = process.argv.includes("--skip-web-ui")
 // For builds without network access that put their own rg on PATH, such as Nix.
 const skipRipgrep = process.argv.includes("--skip-ripgrep")
+const skipPty = process.argv.includes("--skip-pty")
 const solidPlugin = createSolidTransformPlugin()
 const highlights = Script.preview ? undefined : embed(process.env.OPENCODE_RELEASE_NOTES)
 const releaseAssets = new Map<string, Promise<Map<string, string>>>()
@@ -123,18 +124,20 @@ const wsReexportPlugin: BunPlugin = {
   setup(build) {
     build.onLoad({ filter: /platform-node-shared[/\\]dist[/\\]NodeWS\.js$/ }, () => ({
       contents:
-        'export { createWebSocketStream, extension, Receiver, Sender, subprotocol, WebSocket, WebSocketServer } from "ws"',
+        'export { createWebSocketStream, Receiver, Sender, WebSocket, WebSocketServer } from "ws"',
       loader: "js",
     }))
   },
 }
 
 for (const item of targets) {
-  const opencodePty = await resolveOpencodePty({
-    platform: item.os,
-    arch: item.arch,
-    ...(item.os === "linux" ? { libc: item.abi ?? "glibc" } : {}),
-  })
+  const opencodePty = skipPty
+    ? undefined
+    : await resolveOpencodePty({
+        platform: item.os,
+        arch: item.arch,
+        ...(item.os === "linux" ? { libc: item.abi ?? "glibc" } : {}),
+      })
   const opencodePtyPlugin: BunPlugin = {
     name: "opencode-pty-binary",
     setup(build) {

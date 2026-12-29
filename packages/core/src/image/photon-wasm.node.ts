@@ -1,4 +1,2 @@
-import { createRequire } from "node:module"
-
-export default process.env.OPENCODE_PHOTON_WASM_PATH ??
-  createRequire(import.meta.url).resolve("@silvia-odwyer/photon-node/photon_rs_bg.wasm")
+// Photon image resizing is not bundled in OpenCode Lite; callers degrade with ResizerUnavailableError.
+export default ""

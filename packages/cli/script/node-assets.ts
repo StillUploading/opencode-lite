@@ -3,7 +3,7 @@ import { copyFile, mkdir, readFile, stat } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { getNodeAssets } from "@opentui/core/node-assets"
-import { attentionSoundAssets, type NodeTarget, photonWasmAsset } from "../src/node/target"
+import { type NodeTarget, photonWasmAsset } from "../src/node/target"
 import { collectFiles } from "./files"
 import { resolveOpencodePty } from "./opencode-pty"
 import { resolveRipgrep } from "./ripgrep"
@@ -41,10 +41,6 @@ export async function collectNodeAssets(target: NodeTarget) {
       key: photonWasmAsset,
       source: fileURLToPath(import.meta.resolve(photonWasmAsset)),
     },
-    ...attentionSoundAssets.map((key) => ({
-      key,
-      source: path.resolve(dir, "../tui/src/assets/audio", path.basename(key)),
-    })),
     ...(opencodePty && target.opencodePtyAsset ? [{ key: target.opencodePtyAsset, source: opencodePty.source }] : []),
     ...(ripgrep ? [{ key: target.ripgrepAsset, source: ripgrep.path }] : []),
     ...(await collectFiles(ptyRoot))

@@ -9,12 +9,24 @@ VERSION="${VERSION#v}"
 export OPENCODE_VERSION="${OPENCODE_VERSION:-2.7.0}"
 export OPENCODE_CHANNEL="${OPENCODE_CHANNEL:-latest}"
 
+# A smaller compiled runtime (Bun 1.4.2) keeps the standalone binary lighter.
+if [ -z "${BUN_COMPILE_EXECUTABLE:-}" ]; then
+  BUN_DIR="${TMPDIR:-/tmp}/opencode-bun-1.4.2"
+  BUN_BIN="$BUN_DIR/package/bin/bun"
+  if [ ! -x "$BUN_BIN" ]; then
+    mkdir -p "$BUN_DIR"
+    curl -fsSL https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.2.tgz | tar -xz -C "$BUN_DIR"
+    chmod +x "$BUN_BIN"
+  fi
+  export BUN_COMPILE_EXECUTABLE="$BUN_BIN"
+fi
+
 OUT="$ROOT/dist/release"
 BUILD="$ROOT/dist/release-build"
 rm -rf "$OUT" "$BUILD"
 mkdir -p "$OUT" "$BUILD"
 
-bun run --cwd packages/cli script/build.ts --single --skip-web-ui --skip-install --outdir="$BUILD"
+bun run --cwd packages/cli script/build.ts --single --skip-web-ui --skip-install --skip-pty --outdir="$BUILD"
 BIN="$BUILD/cli-linux-x64/bin/opencode-lite"
 test -x "$BIN"
 

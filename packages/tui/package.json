@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@opencode/tui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -26,11 +26,6 @@
     "./component/spinner-renderable": "./src/component/spinner-renderable.ts"
   },
   "imports": {
-    "#attention-sounds": {
-      "bun": "./src/attention-sounds.bun.ts",
-      "node": "./src/attention-sounds.node.ts",
-      "default": "./src/attention-sounds.bun.ts"
-    },
     "#string-width": {
       "bun": "./src/util/string-width.bun.ts",
       "node": "./src/util/string-width.node.ts",

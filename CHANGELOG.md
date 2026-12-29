@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.2
+
+- Reduced standalone binary to ~116 MB uncompressed (~46 MB archive) with Bun 1.4.2 runtime.
+- Removed fff, embedded persistent PTY, Photon WASM, Storybook, built-in notification sounds, process-daemon package, and obsolete upstream patches.
+- Cleaned unused dependencies, screenshots in English, release build workflow and reproducible release script.
+
 ## v0.1.1
 
 - Rebuilt standalone Linux x64 binary with compatibility version `2.7.0` to avoid false update prompts and free-model version errors.

@@ -1,4 +1,3 @@
-/// <reference path="./audio.d.ts" />
 import type {
   Attention,
   AttentionNotifyOptions,
@@ -11,13 +10,6 @@ import { Config } from "./config"
 import { Schema } from "effect"
 import stripAnsi from "strip-ansi"
 import * as TuiAudio from "./audio"
-import {
-  defaultSoundPath,
-  questionSoundPath,
-  permissionSoundPath,
-  errorSoundPath,
-  subagentDoneSoundPath,
-} from "#attention-sounds"
 
 type FocusState = "unknown" | "focused" | "blurred"
 
@@ -35,14 +27,6 @@ type AttentionHost = Attention & {
 const DEFAULT_TITLE = "OpenCode"
 const TITLE_LIMIT = 80
 const MESSAGE_LIMIT = 240
-const BUILTIN_SOUNDS: Record<AttentionSoundName, string> = {
-  default: defaultSoundPath,
-  question: questionSoundPath,
-  permission: permissionSoundPath,
-  error: errorSoundPath,
-  done: defaultSoundPath,
-  subagent_done: subagentDoneSoundPath,
-}
 
 function skipped(reason: AttentionNotifySkipReason): AttentionNotifyResult {
   return {
@@ -102,7 +86,7 @@ export function createTuiAttention(input: {
   input.renderer.on("blur", onBlur)
 
   function soundCandidates(name: AttentionSoundName) {
-    return [input.config.attention.sounds[name], BUILTIN_SOUNDS[name]].filter(
+    return [input.config.attention.sounds[name]].filter(
       (item, index, list): item is string => typeof item === "string" && list.indexOf(item) === index,
     )
   }
