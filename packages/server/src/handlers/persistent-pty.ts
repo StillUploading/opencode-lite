@@ -28,7 +28,6 @@ import { requestRef } from "../location"
 import { authorizedRequest, singleSearchParam } from "../middleware/authorization"
 import { makeArtifact } from "./artifact"
 import { makeBlob } from "./blob"
-import { makeBrowserTunnel } from "./experimental/browser-tunnel"
 import { makeAutomation } from "./automation"
 import { makeJob } from "./job"
 import { makeMachine, makeMachineLink } from "./machine"
@@ -69,10 +68,10 @@ export const PersistentPtyHandler = HttpApiBuilder.group(Api, "server.experiment
     const automation = yield* makeAutomation
     const machine = yield* makeMachine
     const machineLink = yield* makeMachineLink
-    const browserTunnel = yield* makeBrowserTunnel
     const push = yield* makePush
 
     return handlers
+      .handleRaw("browser.tunnel", () => Effect.succeed(HttpServerResponse.empty({ status: 404 })))
       .handleRaw("media.get", (ctx) => mediaGet(ctx.params.hash, ctx.request))
       .handle("blob.list", (ctx) => blob.list(ctx.query))
       .handleRaw("blob.create", (ctx) => blob.create(ctx.query, ctx.request))
@@ -80,7 +79,6 @@ export const PersistentPtyHandler = HttpApiBuilder.group(Api, "server.experiment
       .handleRaw("blob.content", (ctx) => blob.content(ctx.params.blobID, ctx.request))
       .handle("blob.update", (ctx) => blob.update(ctx.params.blobID, ctx.payload))
       .handle("blob.remove", (ctx) => blob.remove(ctx.params.blobID))
-      .handleRaw("browser.tunnel", (ctx) => browserTunnel(ctx.request))
       .handle("job.list", (ctx) => job.list(ctx.query))
       .handle("job.cancel", (ctx) => job.cancel(ctx.params.id, ctx.query))
       .handleRaw("machine.link", (ctx) => machineLink(ctx.request))
