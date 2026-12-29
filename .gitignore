@@ -44,3 +44,5 @@ legal-drafts-private/
 *.log
 log/
 logs/
+
+*.tsbuildinfo

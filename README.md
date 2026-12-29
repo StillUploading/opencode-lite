@@ -4,95 +4,84 @@ A lightweight, portable fork of [OpenCode](https://github.com/anomalyco/opencode
 
 > **Disclaimer:** OpenCode Lite is an independent community fork. It is **not developed, published, sponsored, or endorsed by the OpenCode team or anomalyco**, and is **not affiliated with them in any way**. The product is **provided as-is, without any warranty**, express or implied, to the extent permitted by applicable law.
 >
-> If you are working on a project that's related to OpenCode and is using "opencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
+> If you are working on a project related to OpenCode and using "opencode" in its name (for example "opencode-dashboard" or "opencode-mobile"), add a note to your README clarifying that it is not built by the OpenCode team and is not affiliated with them.
 
 ## Goals
 
-- Keep only the essentials: TUI, local server, core domain, and minimum runtime dependencies.
-- Use the **OpenCode Lite** name, binary, config files, and storage everywhere.
-- Store everything locally and portably inside `.opencode-lite/`.
-- Stay easy to launch with a single script and a single runtime (Bun).
-- Drop heavy, non-essential surfaces and integrations.
+- Keep the runtime and repository lean; one standalone binary, no `node_modules`.
+- Keep everything user-facing named **`opencode-lite`** so it can coexist with upstream OpenCode.
+- Isolate config, data, state, logs, database, and service ports from upstream OpenCode.
+- Stay portable: run from a folder, keep state local in `.opencode-lite/` when launched through `start.sh`.
 
-## Quick start
+## Release install (Linux x64)
 
-Requirements: [Bun](https://bun.sh) and Git.
-
-```bash
-git clone https://github.com/StillUploading/opencode-lite.git
-cd opencode-lite
-./start.sh
-```
-
-Open a specific project directory:
+Download the latest release archive:
 
 ```bash
-./start.sh /path/to/project
+curl -LO https://github.com/StillUploading/opencode-lite/releases/latest/download/opencode-lite-linux-x64.tar.gz
+curl -LO https://github.com/StillUploading/opencode-lite/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS
+mkdir -p opencode-lite && tar -xzf opencode-lite-linux-x64.tar.gz -C opencode-lite
+./opencode-lite/opencode-lite /path/to/project
 ```
 
-`start.sh` detects Bun from `PATH`, `~/.bun/bin`, `~/.local/bin`, `/usr/local/bin`, or nvm, then launches the TUI in portable mode.
+The v0.1.1 binary is ~163 MB uncompressed (~67 MB compressed), built with Bun 1.4.4 without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
 
-## Naming
-
-OpenCode Lite uses its own names so it does not collide with an upstream OpenCode installation:
-
-- CLI / binary name: `opencode-lite`
-- Project config files: `opencode-lite.json` / `opencode-lite.jsonc`
-- Project config directory: `.opencode-lite/`
-- Global config directory: `~/.config/opencode-lite/` (or local `.opencode-lite/config/opencode-lite/` in portable mode)
-- Database and log files: `opencode-lite.db` and `opencode-lite.log` (or `opencode-lite-<channel>.log`)
-
-## Portable mode
-
-All OpenCode Lite state is kept inside the repository directory, never in `~/.config` or `~/.local`:
-
-```text
-.opencode-lite/
-├── cache/                    # Bun cache and temporary app cache
-├── config/opencode-lite/     # Local config (cli.json, service-local.json, ...)
-├── data/opencode-lite/       # Database, logs, cloned repos
-├── state/opencode-lite/      # Service registration and runtime state
-└── tmp/                      # Temporary files
-```
-
-`.opencode-lite/` is ignored by Git. It may contain local runtime credentials (such as `service-local.json`); do not commit or share it.
-
-## What's included
-
-- Terminal UI (`packages/tui`)
-- CLI and service lifecycle (`packages/cli`)
-- Local HTTP server (`packages/server`)
-- Core agent/session engine (`packages/core`)
-- Shared schema, protocol, and client packages
-- Essential plugins and tools
-
-## What's removed
-
-Compared to upstream OpenCode, this fork removes:
-
-- Native desktop app and web UI (`packages/desktop`, `packages/ui`, web surfaces)
-- Website and demo services (`services/*`)
-- Rust implementations (`packages/cli-rs`, `packages/ai-rs`)
-- VS Code extension and unused SDKs
-- Built-in plugin marketplace packages and LaTeX/Mermaid rendering plugins
-- Claude Agent provider/SDK integration (regular Anthropic API provider remains)
-- Scattered documentation READMEs (single root README instead)
+Compatibility: Linux x64 glibc.
 
 ## Development
 
+Requirements: [Bun 1.4.4](https://bun.sh) and Git.
+
 ```bash
-bun install        # install dependencies
-./start.sh         # launch portable TUI
-./start.sh --help  # show CLI help
-bun run check      # lint + typecheck
+bun install
+./start.sh                 # portable TUI, state in ./.opencode-lite
+./start.sh --help          # CLI help
+bun run check              # lint + typecheck
+bun run release:build      # build local release archive in dist/release
 ```
 
-Use `bun run dev` instead of `./start.sh` if you want OpenCode Lite to use your normal user-level configuration.
+For reproducible small binaries, build with Bun 1.4.4 (or set `BUN_COMPILE_EXECUTABLE=/path/to/bun-1.4.4`). The build uses `OPENCODE_VERSION=2.7.0`, `OPENCODE_CHANNEL=latest`, `--single --skip-web-ui`, sourcemaps off, and bytecode off.
+
+## Naming and isolation
+
+OpenCode Lite never shares user files or ports with upstream OpenCode:
+
+| Element | OpenCode Lite |
+|---|---|
+| Binary / CLI | `opencode-lite` |
+| User config | `~/.config/opencode-lite/` (`opencode-lite.jsonc`, `cli.json`, `service.json`) |
+| User data | `~/.local/share/opencode-lite/` (`opencode-lite.db`, `log/opencode-lite.log`) |
+| User state | `~/.local/state/opencode-lite/` |
+| Cache / tmp | `~/.cache/opencode-lite/`, `/tmp/opencode-lite/` |
+| Project config | `opencode-lite.json` / `opencode-lite.jsonc` or `.opencode-lite/opencode-lite.json(c)` |
+| Service port | `49375` (source/local channel), `49376` (release channel); upstream uses `49374` |
+
+When launched with `./start.sh`, everything stays inside `./.opencode-lite/`:
+
+```text
+.opencode-lite/
+├── cache/opencode-lite/
+├── config/opencode-lite/
+├── data/opencode-lite/       # plus opencode-lite.db at data/opencode-lite.db
+├── state/opencode-lite/
+└── tmp/opencode-lite/
+```
+
+You can run upstream OpenCode and OpenCode Lite at the same time; configs, databases, logs, service registration, and ports are separate.
+
+Log files are ignored by Git (`*.log`, `log/`, `logs/`). Do not commit `.opencode-lite/` or credentials.
+
+## Feature scope
+
+Kept: terminal UI, local server, agent/session engine, OpenCode/OpenAI/Anthropic providers (+ compatible), essential tools, MCP support, Code Mode (still present for now).
+
+Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds.
 
 ## Status
 
-OpenCode Lite is provided **as-is**. See [`todo.md`](./todo.md) for the current roadmap, completed cleanups, and measured size/performance results.
+OpenCode Lite is provided as-is. See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`LICENSE`](./LICENSE) for licensing.
 
-## Credits and license
+## Credits
 
-Based on [OpenCode](https://github.com/anomalyco/opencode). OpenCode Lite is not affiliated with or endorsed by the OpenCode team. See [`LICENSE`](./LICENSE) for license information.
+Based on [OpenCode](https://github.com/anomalyco/opencode). Not affiliated with or endorsed by the OpenCode team.
