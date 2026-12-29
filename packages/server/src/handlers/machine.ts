@@ -11,7 +11,6 @@ import { LocationServiceMap } from "@opencode/core/location-service-map"
 import { describeRefusal, NotSent } from "@opencode/core/machine/driver"
 import { Frames } from "@opencode/core/machine/frames"
 import { Identity } from "@opencode/core/machine/identity"
-import { Iroh } from "@opencode/core/machine/iroh"
 import { Join } from "@opencode/core/machine/join"
 import { Link } from "@opencode/core/machine/link"
 import { Machines } from "@opencode/core/machine/machines"
@@ -168,12 +167,6 @@ export const machinesEnabled = Effect.gen(function* () {
   const flag = Option.getOrUndefined(yield* Effect.serviceOption(MachinesFlag.Service))
   if (flag) return flag.enabled
   return yield* baseConfigMachinesEnabled
-})
-
-const machineRelays = Effect.gen(function* () {
-  const flag = Option.getOrUndefined(yield* Effect.serviceOption(MachinesFlag.Service))
-  if (flag?.relays) return flag.relays
-  return yield* baseConfigMachineRelays
 })
 
 /** Sends the close and drops the connection at once, without the time a machine has to answer it. */
@@ -396,7 +389,6 @@ export const makeMachineLink = Effect.gen(function* () {
  */
 export const makeMachine = Effect.gen(function* () {
   const enabled = yield* machinesEnabled
-  const relays = yield* machineRelays
   const machines = yield* Machines.Service
   const environments = yield* Environments.Service
   const auth = yield* ServerAuth.Config
@@ -404,32 +396,6 @@ export const makeMachine = Effect.gen(function* () {
     if (yield* enabled) return
     return yield* new ForbiddenError({ message: "Machines are disabled; enable experimental.machines" })
   })
-  const iroh = yield* Effect.cached(
-    Effect.flatMap(relays, (configured) =>
-      Iroh.listen(enabled, { relays: configured }).pipe(
-        Effect.map((endpoint) => ({
-          endpoint,
-          relays: Array.isArray(configured) && configured.length > 0 ? configured : undefined,
-        })),
-      ),
-    ).pipe(
-      Effect.tapError((error) =>
-        Effect.logWarning("Machines connect over WebSockets only: Iroh is unavailable", error),
-      ),
-      Effect.option,
-      Scope.provide(yield* Effect.scope),
-      Effect.provide(yield* Effect.context<Machines.Service | Identity.Service>()),
-    ),
-  )
-  // Check known machines before forking so a freshly started empty server never races with later adds and boots Iroh.
-  if ((yield* machines.list()).length > 0) {
-    yield* Effect.forkScoped(
-      Effect.gen(function* () {
-        const on = yield* enabled
-        if (on) yield* iroh
-      }),
-    )
-  }
 
   const offline = (machine: string, error?: NotSent) =>
     new ServiceUnavailableError({
@@ -679,13 +645,7 @@ export const makeMachine = Effect.gen(function* () {
         )
       }
       yield* ensureJoinFits(payload.reach)
-      // Explicit URLs come first (direct LAN/tunnel/wss) with Iroh appended; roaming laptops don't hang on stale LAN
-      // URLs because opencode-worker's dial() opens all candidates concurrently in FuturesUnordered.
-      const bound = yield* iroh
-      const reach = Option.isSome(bound)
-        ? [...payload.reach, { type: "iroh" as const, ...(bound.value.relays ? { relays: bound.value.relays } : {}) }]
-        : payload.reach
-      if (reach !== payload.reach) yield* ensureJoinFits(reach)
+      const reach = payload.reach
       const id = yield* machines.add(payload.name).pipe(
         Effect.catchTag("Machines.AlreadyExists", (error) => Effect.succeed(error.machine)),
         Effect.catchTag("Machines.InvalidName", (error) =>

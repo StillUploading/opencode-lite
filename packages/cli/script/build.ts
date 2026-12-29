@@ -15,7 +15,6 @@ import { verifyArtifact, verifySimulationGraph } from "./verify-artifact"
 import { resolveOpencodePty } from "./opencode-pty"
 import { resolveRipgrep } from "./ripgrep"
 import { NativeArch } from "../../../script/native-arch"
-import { bundledModelsSnapshot, modelsSnapshotPlugin } from "../../core/script/models-snapshot"
 
 const dir = path.resolve(import.meta.dirname, "..")
 const binary = "opencode-lite"
@@ -38,7 +37,6 @@ const skipRipgrep = process.argv.includes("--skip-ripgrep")
 const solidPlugin = createSolidTransformPlugin()
 const highlights = Script.preview ? undefined : embed(process.env.OPENCODE_RELEASE_NOTES)
 const releaseAssets = new Map<string, Promise<Map<string, string>>>()
-const modelsSnapshot = modelsSnapshotPlugin(await bundledModelsSnapshot())
 
 const allTargets: {
   os: string
@@ -182,21 +180,6 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
       }))
     },
   }
-  // The machine link's Iroh binding: this target's native package is embedded, and a target with none (Intel Macs)
-  // gets `undefined`, which the server takes as Iroh being unavailable.
-  const irohPackage =
-    item.os === "darwin" && item.arch === "x64"
-      ? undefined
-      : `@number0/iroh-${item.os}-${item.arch}${item.os === "linux" ? `-${item.abi === "musl" ? "musl" : "gnu"}` : item.os === "win32" ? "-msvc" : ""}`
-  const irohBindingPlugin: BunPlugin = {
-    name: "iroh-binding",
-    setup(build) {
-      build.onLoad({ filter: /machine[/\\]iroh-binding\.ts$/ }, () => ({
-        contents: `export default async () => ${irohPackage ? `require(${JSON.stringify(irohPackage)})` : "undefined"}`,
-        loader: "js",
-      }))
-    },
-  }
   const target = targetName(item)
   const name = target.replace(binary, "cli")
   const executablePath = await compileExecutable(item)
@@ -208,13 +191,11 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
       appAssetsPlugin,
       solidPlugin,
       parcelWatcherPlugin,
-      irohBindingPlugin,
       opencodePtyPlugin,
       ripgrepPlugin,
       pluginRuntimePlugin,
       wsReexportPlugin,
       simulationGraphPlugin,
-      modelsSnapshot,
     ],
     external: ["node-gyp"],
     format: "esm",

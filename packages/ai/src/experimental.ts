@@ -1,5 +1,4 @@
 export { Extraction, ExtractionResponse } from "./experimental/extraction.js"
-export { cloudflareWorkersAIExtractionModel } from "./experimental/cloudflare-run-extraction.js"
 export type {
   ExtractionAnswerFor,
   ExtractionAnswersFor,

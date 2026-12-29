@@ -105,18 +105,12 @@ export async function generate() {
 /** Where the package's files and the paths core's models.dev snapshot names disagree with the provider modules. */
 export async function check() {
   const generated = await generate()
-  const exported = Object.keys(JSON.parse(generated.files.get("package.json")!).exports)
-  const snapshot = (await read("../core/src/models-dev/snapshot.txt")) ?? ""
-  const named = new Set([...snapshot.matchAll(/"@opencode\/ai(\/[^"]*)?"/g)].map((match) => `.${match[1] ?? ""}`))
   const stale = await Promise.all(
     [...generated.files].map(async ([name, text]) => ((await read(name)) === text ? [] : [`${name} is out of date`])),
   )
   return [
     ...generated.problems,
     ...stale.flat(),
-    ...[...named]
-      .filter((key) => !exported.includes(key))
-      .map((key) => `models.dev names @opencode/ai${key.slice(1)}, which isn't exported`),
   ]
 }
 
