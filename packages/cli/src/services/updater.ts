@@ -202,7 +202,7 @@ const make = Effect.gen(function* () {
   const npm = prefixNpm ?? "npm"
 
   const readPolicy = Effect.fnUntraced(function* () {
-    const values = yield* Effect.forEach(["config.json", "opencode.json", "opencode.jsonc"], (name) =>
+    const values = yield* Effect.forEach(["config.json", "opencode-lite.json", "opencode-lite.jsonc"], (name) =>
       fs.readFileString(path.join(global.config, name)).pipe(
         Effect.map(decodePolicy),
         Effect.orElseSucceed(() => undefined),
@@ -235,7 +235,7 @@ const make = Effect.gen(function* () {
 
   const suffix = process.platform === "win32" ? ".exe" : ""
   const curlBinaries = yield* Effect.forEach(["opencode", "opencode-server"], (name) => {
-    const file = path.resolve(global.home, ".opencode", "bin", `${name}${suffix}`)
+    const file = path.resolve(global.home, ".opencode-lite", "bin", `${name}${suffix}`)
     return fs.realPath(file).pipe(Effect.orElseSucceed(() => file))
   })
   const installedCurl = curlBinaries.includes(executable)

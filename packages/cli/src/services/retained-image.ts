@@ -61,8 +61,8 @@ export function installed(home: string) {
   return (
     executable.split(path.sep).includes("node_modules") ||
     /[\\/]winget[\\/]packages[\\/]/i.test(executable) ||
-    executable === path.resolve(home, ".opencode", "bin", "opencode.exe") ||
-    executable === path.resolve(home, ".opencode", "bin", "opencode-server.exe")
+    executable === path.resolve(home, ".opencode-lite", "bin", "opencode.exe") ||
+    executable === path.resolve(home, ".opencode-lite", "bin", "opencode-server.exe")
   )
 }
 

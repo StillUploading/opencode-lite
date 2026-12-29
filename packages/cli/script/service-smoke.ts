@@ -23,7 +23,7 @@ const env: Record<string, string | undefined> = {
   ...process.env,
   HOME: root,
   USERPROFILE: root,
-  OPENCODE_DB: path.join(root, "opencode.db"),
+  OPENCODE_DB: path.join(root, "opencode-lite.db"),
   OPENCODE_TEST_HOME: root,
   XDG_CACHE_HOME: path.join(root, "cache"),
   XDG_CONFIG_HOME: path.join(root, "config"),
@@ -94,7 +94,7 @@ try {
   processes.forEach((process) => process.kill())
   await Promise.all(processes.map((process) => process.exited))
   if (failure)
-    errors.push(fs.readFile(path.join(root, "data", "opencode", "log", "opencode.log"), "utf8").catch(() => ""))
+    errors.push(fs.readFile(path.join(root, "data", "opencode-lite", "log", "opencode-lite.log"), "utf8").catch(() => ""))
 }
 
 const output = await Promise.all(errors)

@@ -19,12 +19,12 @@ say so instead of falling back to V1.
 
 Terminal and TUI preferences (`run`, `mini`, themes, input, sessions, tabs,
 diffs, alerts, keybindings, terminal plugins, debugging) live in global
-`~/.config/opencode/cli.json` (or `$XDG_CONFIG_HOME/opencode/cli.json`).
+`~/.config/opencode-lite/cli.json` (or `$XDG_CONFIG_HOME/opencode-lite/cli.json`).
 There is no project-local CLI config. `OPENCODE_CLI_CONFIG_CONTENT` merges
 inline JSON over it. Most settings are also under `Ctrl+P` → **Open settings**.
 
 - [CLI settings](https://opencode.ai/docs/cli/config): terminal-only settings;
-  do not put these in `opencode.json(c)`.
+  do not put these in `opencode-lite.json(c)`.
 - [Keybinds](https://opencode.ai/docs/cli/keybinds): configured under
   `keybinds` in `cli.json` (`keybinds.leader` for the leader key,
   `leader.timeout` for timing; values can be a string, string array, or object
@@ -41,10 +41,10 @@ Server and project configuration uses JSON or JSONC with the published schema:
 }
 ```
 
-Global config lives at `~/.config/opencode/opencode.json(c)`. Project config
-lives in any directory as `opencode.json(c)` or `.opencode/opencode.json(c)`.
+Global config lives at `~/.config/opencode-lite/opencode-lite.json(c)`. Project config
+lives in any directory as `opencode-lite.json(c)` or `.opencode-lite/opencode-lite.json(c)`.
 Discovery walks from the filesystem root down to the current Location directory,
-merging direct `opencode.json(c)` files first, then `.opencode/opencode.json(c)`
+merging direct `opencode-lite.json(c)` files first, then `.opencode-lite/opencode-lite.json(c)`
 files — so any `.opencode` config overrides any direct config, and both
 override global config.
 
@@ -80,7 +80,7 @@ auth, use `{env:MCP_API_KEY}` instead of inline secrets.
 
 ## [V1 to V2 migration](https://opencode.ai/docs/migrate-v1)
 
-V1 config files and `.opencode/` definitions remain compatible; only the
+V1 config files and `.opencode-lite/` definitions remain compatible; only the
 server API and plugin API have breaking changes. Converting to native V2 config
 is optional. When asked to migrate, inspect the full config, preserve behavior
 and unrelated settings, and for plugins also follow the
@@ -125,9 +125,9 @@ guides.
 First determine whether the problem is in the client, shared server, or one
 project:
 
-- Check `opencode service status`.
-- Run `opencode --standalone` (private server) to isolate shared-service issues.
-- Inspect `~/.local/share/opencode/log/opencode.log` (`role=cli` for client
+- Check `opencode-lite service status`.
+- Run `opencode-lite --standalone` (private server) to isolate shared-service issues.
+- Inspect `~/.local/share/opencode-lite/log/opencode-lite.log` (`role=cli` for client
   startup, `role=server` for sessions, providers, plugins, permissions, tools).
 - Reproduce once with `OPENCODE_LOG_LEVEL=DEBUG` when normal logs aren't enough.
 - Do not delete or edit the database, service registration, or service config

@@ -231,7 +231,7 @@ const shadowNestedWorktree = Effect.fnUntraced(function* (
   }
   const roots = new Map(
     yield* Effect.forEach(
-      [...new Set(items.map((item) => item.root).filter((root) => path.basename(root) === ".opencode"))],
+      [...new Set(items.map((item) => item.root).filter((root) => path.basename(root) === ".opencode-lite"))],
       (root) => fs.resolve(path.dirname(root)).pipe(Effect.map((parent) => [root, parent] as const)),
     ),
   )

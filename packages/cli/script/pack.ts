@@ -24,9 +24,8 @@ if (!nodeOnly) {
   await packDistribution({
     root,
     name: pkg.name,
-    command: "opencode",
-    legacyCommand: "opencode2",
-    binary: "opencode",
+    command: "opencode-lite",
+    binary: "opencode-lite",
     packagePrefix: "@opencode/cli-",
     archive: (target) => target.startsWith("linux-"),
   })

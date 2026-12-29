@@ -25,7 +25,7 @@ export XDG_DATA_HOME="$PORTABLE_DIR/data"
 export XDG_STATE_HOME="$PORTABLE_DIR/state"
 export XDG_CACHE_HOME="$PORTABLE_DIR/cache"
 export TMPDIR="$PORTABLE_DIR/tmp"
-export OPENCODE_DB="$PORTABLE_DIR/data/opencode.db"
+export OPENCODE_DB="$PORTABLE_DIR/data/opencode-lite.db"
 mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$TMPDIR"
 
 exec bun run dev "$@"
