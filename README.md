@@ -1,10 +1,22 @@
 # OpenCode Lite
 
+![Release](https://img.shields.io/github/v/release/StillUploading/opencode-lite?label=release)
+![License](https://img.shields.io/github/license/StillUploading/opencode-lite)
+![Platform](https://img.shields.io/badge/platform-linux%20x64-lightgrey)
+![Built with Bun](https://img.shields.io/badge/built%20with-Bun%201.4.4-black)
+
 A lightweight, portable fork of [OpenCode](https://github.com/anomalyco/opencode), focused on the terminal: TUI + local server.
 
 > **Disclaimer:** OpenCode Lite is an independent community fork. It is **not developed, published, sponsored, or endorsed by the OpenCode team or anomalyco**, and is **not affiliated with them in any way**. The product is **provided as-is, without any warranty**, express or implied, to the extent permitted by applicable law.
 >
 > If you are working on a project related to OpenCode and using "opencode" in its name (for example "opencode-dashboard" or "opencode-mobile"), add a note to your README clarifying that it is not built by the OpenCode team and is not affiliated with them.
+
+
+## Screenshots
+
+| Home | Session |
+| --- | --- |
+| ![OpenCode Lite home screen](docs/screenshots/home.png) | ![OpenCode Lite session](docs/screenshots/session.png) |
 
 ## Goals
 
