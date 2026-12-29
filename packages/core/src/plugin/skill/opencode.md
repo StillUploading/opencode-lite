@@ -45,7 +45,7 @@ Global config lives at `~/.config/opencode-lite/opencode-lite.json(c)`. Project 
 lives in any directory as `opencode-lite.json(c)` or `.opencode-lite/opencode-lite.json(c)`.
 Discovery walks from the filesystem root down to the current Location directory,
 merging direct `opencode-lite.json(c)` files first, then `.opencode-lite/opencode-lite.json(c)`
-files — so any `.opencode` config overrides any direct config, and both
+files — so any `.opencode-lite` config overrides any direct config, and both
 override global config.
 
 Common fields: `model`, `default_agent`, `permissions`, `agents`,

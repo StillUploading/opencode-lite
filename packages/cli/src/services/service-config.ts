@@ -77,7 +77,8 @@ export function defaultPort(channel = OPENCODE_CHANNEL, platform = process.platf
 }
 
 function channelPort(channel: string) {
-  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0de
+  // OpenCode Lite reserves its own ports so it can run beside an upstream OpenCode service.
+  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0e0
   if (channel === "local") return 0xc0df
   return 10_000 + (Number.parseInt(Hash.fast(channel).slice(0, 8), 16) % 50_000)
 }

@@ -3,7 +3,7 @@ import { For, type JSX } from "solid-js"
 import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { useTheme } from "../context/theme"
 import { tint } from "../theme/color"
-import { go, logo } from "../logo"
+import { asciiLogo, go, logo } from "../logo"
 
 export function Logo() {
   const theme = useTheme()
@@ -49,9 +49,28 @@ export function Logo() {
     })
   }
 
+  const asciiLines = (lines: readonly string[], color: RGBA, bold = false) => (
+    <For each={lines}>
+      {(line) => (
+        <box flexDirection="row">
+          <text fg={color} attributes={bold ? TextAttributes.BOLD : undefined} selectable={false}>
+            {line}
+          </text>
+        </box>
+      )}
+    </For>
+  )
+
   return (
     <box>
-      {dimensions().height < 12 ? null : dimensions().width < 22 ? (
+      {dimensions().height < 12 ? null : dimensions().width >= 106 ? (
+        asciiLines(asciiLogo.full, theme.text.base)
+      ) : dimensions().height >= 18 && dimensions().width >= 76 ? (
+        <>
+          {asciiLines(asciiLogo.left, theme.text.muted)}
+          {asciiLines(asciiLogo.right, theme.text.base)}
+        </>
+      ) : dimensions().width < 22 ? (
         <For each={go.right.slice(1)}>
           {(line) => <box flexDirection="row">{renderLine(line, theme.text.base, true)}</box>}
         </For>
