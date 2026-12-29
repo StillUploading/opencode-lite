@@ -189,8 +189,8 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
     external: ["node-gyp"],
     format: "esm",
     minify: true,
-    bytecode: true,
-    sourcemap: Script.channel === "dev" || Script.channel === "local" ? "inline" : "none",
+    bytecode: false,
+    sourcemap: "none",
     splitting: true,
     compile: {
       autoloadBunfig: false,
@@ -254,6 +254,8 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
 }
 
 async function compileExecutable(item: (typeof allTargets)[number]) {
+  const local = process.env.BUN_COMPILE_EXECUTABLE
+  if (local) return local
   const release = process.env.BUN_COMPILE_RELEASE
   if (!release) return
 
