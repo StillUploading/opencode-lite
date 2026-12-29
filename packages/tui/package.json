@@ -6,7 +6,6 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "bun test --timeout 30000 --only-failures --parallel=2 --no-isolate",
     "typecheck": "bun check --no-script -b",
     "typecheck:tsc": "tsc -b"
   },
@@ -53,7 +52,6 @@
     "@opencode/core": "workspace:*",
     "@opencode/plugin": "workspace:*",
     "@opencode/schema": "workspace:*",
-    "@opencode/simulation": "workspace:*",
     "@opencode/theme": "workspace:*",
     "@opencode/util": "workspace:*",
     "@opentui/core": "catalog:",

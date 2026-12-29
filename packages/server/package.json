@@ -21,11 +21,8 @@
   "scripts": {
     "build": "bun run script/build.ts",
     "pack": "bun run script/pack.ts",
-    "test": "bun run ../core/script/test.ts",
     "typecheck": "bun check --no-script -b",
-    "typecheck:tsc": "tsc -b",
-    "probe:workerd": "bun run script/workerd-probe.ts",
-    "probe:workerd-machine-link": "bun run script/workerd-machine-link.ts"
+    "typecheck:tsc": "tsc -b"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
@@ -33,7 +30,6 @@
     "@opencode/core": "workspace:*",
     "@opencode/protocol": "workspace:*",
     "@opencode/schema": "workspace:*",
-    "@opencode/simulation": "workspace:*",
     "@opencode/util": "workspace:*",
     "effect": "catalog:"
   },

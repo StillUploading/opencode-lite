@@ -1,11 +1,8 @@
 import type { Renderable } from "@opentui/core"
-import type { SimulationProtocol } from "@opencode/simulation/protocol"
 
-type Definition = Omit<SimulationProtocol.Frontend.SemanticNode, "id" | "element" | "parent">
+const key = Symbol.for("opencode-lite.simulation.semantics")
 
-const key = Symbol.for("opencode.simulation.semantics")
-
-const bind = (definition: () => Definition) => (renderable: Renderable) => {
+const bind = (definition: () => unknown) => (renderable: Renderable) => {
   Object.defineProperty(renderable, key, { value: definition, configurable: true })
 }
 

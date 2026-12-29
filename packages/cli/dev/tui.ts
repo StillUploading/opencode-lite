@@ -130,8 +130,6 @@ export const run: Run = Effect.fn("Tui.vite")(function* (input: Parameters<Run>[
                 "@opencode/schema/token-usage",
                 "@opencode/schema/vcs",
                 "@opencode/schema/worktree",
-                "@opencode/simulation/frontend",
-                "@opencode/simulation/protocol",
                 "@opencode/theme/tui",
                 "@opencode/theme/tui/v1",
                 "@opencode/util/activity-calendar",

@@ -23,8 +23,7 @@
     "build": "bun run script/build.ts",
     "pack": "bun run script/pack.ts",
     "typecheck": "bun check --no-script",
-    "typecheck:tsc": "tsc --noEmit",
-    "test": "bun test"
+    "typecheck:tsc": "tsc --noEmit"
   },
   "dependencies": {
     "acorn": "8.15.0",

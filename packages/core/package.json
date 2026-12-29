@@ -22,11 +22,8 @@
     "pack": "bun run script/pack.ts",
     "update-models-snapshot": "bun run script/update-models-snapshot.ts",
     "generate:api-skill": "bun run script/generate-api-skill.ts",
-    "test": "bun run script/test.ts",
-    "test:tear": "tear test test/instructions/cache/prompt-cache.tear.ts --runs 25 --seed 1",
-    "test:tear:long": "tear test test/instructions/cache/prompt-cache.tear.ts --time 10m --runs 1000000 --progress",
-    "typecheck": "bun check --no-script -b -p tsconfig.tests.json",
-    "typecheck:tsc": "tsc -b tsconfig.json tsconfig.tests.json"
+    "typecheck": "bun check --no-script -b",
+    "typecheck:tsc": "tsc -b tsconfig.json"
   },
   "exports": {
     "./integration/access": null,
@@ -106,7 +103,6 @@
     "@number0/iroh-linux-x64-musl": "1.2.0",
     "@number0/iroh-win32-arm64-msvc": "1.2.0",
     "@number0/iroh-win32-x64-msvc": "1.2.0",
-    "@opencode/http-recorder": "workspace:*",
     "@parcel/watcher-darwin-arm64": "2.5.1",
     "@parcel/watcher-darwin-x64": "2.5.1",
     "@parcel/watcher-linux-arm64-glibc": "2.5.1",
