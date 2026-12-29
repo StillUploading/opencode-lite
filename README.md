@@ -11,7 +11,6 @@ A lightweight, portable fork of [OpenCode](https://github.com/anomalyco/opencode
 >
 > If you are working on a project related to OpenCode and using "opencode" in its name (for example "opencode-dashboard" or "opencode-mobile"), add a note to your README clarifying that it is not built by the OpenCode team and is not affiliated with them.
 
-
 ## Screenshots
 
 | Home | Session |
@@ -37,7 +36,7 @@ mkdir -p opencode-lite && tar -xzf opencode-lite-linux-x64.tar.gz -C opencode-li
 ./opencode-lite/opencode-lite /path/to/project
 ```
 
-The next binary is ~116 MB uncompressed, built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
+The **v0.1.2** binary is **~116 MB uncompressed** (~46 MB compressed), built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
 
 Compatibility: Linux x64 glibc.
 
@@ -90,9 +89,23 @@ Kept: terminal UI, local server, agent/session engine, OpenCode/OpenAI/Anthropic
 
 Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds, Storybook, fff accelerator, embedded persistent PTY daemon, Photon image resizer, process-daemon build tooling.
 
+## Compatibility notes
+
+- The CLI reports `opencode-lite v2.7.0` for API compatibility while the project release is `v0.1.2`.
+- **Do not run `/update` or the upgrade command**: it is wired to upstream OpenCode and would install the official binary.
+- OpenCode Lite lives in its own config/data/state directories and service port; upstream OpenCode can run alongside it.
+- Credentials (including OpenCode Go) are stored in `opencode-lite.db` under `~/.local/share/opencode-lite/` (or `.opencode-lite/data/` in portable mode). There are no browser cookies. Logs are ignored by Git and may contain sensitive session metadata.
+
+## Known limitations
+
+- Linux x64 glibc only for now.
+- Embedded persistent PTY daemon (`opencode-pty`), fff file accelerator, Photon image resizing, Storybook and built-in notification sounds are disabled to keep the binary small.
+- MCP support and Code Mode are still present for now.
+- No automated test suite; validation is via `bun run check`, smoke tests, and manual TUI verification.
+
 ## Status
 
-OpenCode Lite is provided as-is. See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`LICENSE`](./LICENSE) for licensing.
+Latest release: **[v0.1.2](https://github.com/StillUploading/opencode-lite/releases/tag/v0.1.2)**. OpenCode Lite is provided as-is. See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`LICENSE`](./LICENSE) for licensing.
 
 ## Credits
 
