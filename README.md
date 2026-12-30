@@ -85,9 +85,9 @@ Log files are ignored by Git (`*.log`, `log/`, `logs/`). Do not commit `.opencod
 
 ## Feature scope
 
-Kept: terminal UI, local server, agent/session engine, OpenCode/OpenAI/Anthropic providers (+ compatible), essential tools, MCP support, Code Mode (still present for now).
+Kept: terminal UI, local server, agent/session engine, OpenCode/OpenAI/Anthropic providers (+ compatible), essential tools, Code Mode (still present for now).
 
-Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds, Storybook, fff accelerator, embedded persistent PTY daemon, Photon image resizer, process-daemon build tooling.
+Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds, Storybook, fff accelerator, embedded persistent PTY daemon, Photon image resizer, process-daemon build tooling, MCP support and dependencies, OIDC identity-provider login.
 
 ## Compatibility notes
 
@@ -100,7 +100,7 @@ Removed compared to upstream: desktop app, web UI/website/services, Rust impleme
 
 - Linux x64 glibc only for now.
 - Embedded persistent PTY daemon (`opencode-pty`), fff file accelerator, Photon image resizing, Storybook and built-in notification sounds are disabled to keep the binary small.
-- MCP support and Code Mode are still present for now.
+- Code Mode is still present for now.
 - No automated test suite; validation is via `bun run check`, smoke tests, and manual TUI verification.
 
 ## Status
