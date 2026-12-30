@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.3
+
+- Removed MCP support, transports, CLI/server runtime wiring, and `@modelcontextprotocol/*` dependencies.
+- OIDC identity-provider login disabled (depended on MCP OAuth SDK).
+- Binary ~116 MB uncompressed; MCP-free runtime verified with OpenCode Go, files and shell tools.
+- Updated README and limitations for MCP removal.
+
 ## v0.1.2
 
 - Reduced standalone binary to ~116 MB uncompressed (~46 MB archive) with Bun 1.4.2 runtime.
