@@ -54,12 +54,12 @@ export const Plugin = define({
           execute: (input) =>
             Effect.gen(function* () {
               const args = Command.parseArguments(input.prompt.text)
-              const missing = declared.filter((argument, index) => argument.required && args[index] === undefined)
+              const missing = declared.filter((argument: any, index: number) => argument.required && args[index] === undefined)
               if (missing.length > 0)
                 return yield* Effect.fail(
                   new Error(
-                    `/${name} needs ${missing.map((argument) => argument.name).join(", ")}. Usage: /${name} ${declared
-                      .map((argument) => (argument.required ? `<${argument.name}>` : `[${argument.name}]`))
+                    `/${name} needs ${missing.map((argument: any) => argument.name).join(", ")}. Usage: /${name} ${declared
+                      .map((argument: any) => (argument.required ? `<${argument.name}>` : `[${argument.name}]`))
                       .join(" ")}`,
                   ),
                 )
@@ -69,7 +69,7 @@ export const Plugin = define({
                   name: prompt.name,
                   // Optional arguments the user left out are omitted, not sent as empty strings.
                   args: Object.fromEntries(
-                    declared.flatMap((argument, index) => {
+                    declared.flatMap((argument: any, index: number) => {
                       const value = args[index]
                       return value === undefined ? [] : [[argument.name, value]]
                     }),
@@ -85,7 +85,7 @@ export const Plugin = define({
                 ...input.prompt,
                 sessionID: input.sessionID,
                 text: result.messages
-                  .map((message) => promptMessageText(message.content))
+                  .map((message: any) => promptMessageText(message.content))
                   .join("\n")
                   .trim(),
                 delivery: input.delivery,

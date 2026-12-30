@@ -125,7 +125,7 @@ export const layer = Layer.effect(
                       )
                     if (result.isError) {
                       const text = result.content
-                        .flatMap((part) => (part.type === "text" ? [part.text] : []))
+                        .flatMap((part: any) => (part.type === "text" ? [part.text] : []))
                         .join("\n")
                         .trim()
                       const message =
@@ -135,7 +135,7 @@ export const layer = Layer.effect(
                       return yield* new ToolFailure({ message })
                     }
                     const content = yield* Effect.forEach(result.content, (part) => toContent(part, toolOutput))
-                    const text = content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("\n")
+                    const text = content.flatMap((part: any) => (part.type === "text" ? [part.text] : [])).join("\n")
                     const output = () => {
                       if (result.structured !== undefined) return result.structured
                       if (text === "") return null
@@ -157,7 +157,7 @@ export const layer = Layer.effect(
                                 // Text, links and text resources only: binary data is already kept once for the model, and the
                                 // view can fetch it through the server.
                                 content: result.blocks.filter(
-                                  (block) =>
+                                  (block: any) =>
                                     block.type === "text" ||
                                     block.type === "resource_link" ||
                                     (block.type === "resource" && isRecord(block.resource) && "text" in block.resource),
