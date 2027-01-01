@@ -26,7 +26,7 @@ BUILD="$ROOT/dist/release-build"
 rm -rf "$OUT" "$BUILD"
 mkdir -p "$OUT" "$BUILD"
 
-bun run --cwd packages/cli script/build.ts --single --skip-web-ui --skip-install --skip-pty --outdir="$BUILD"
+bun run --cwd packages/cli script/build.ts --single --skip-web-ui --skip-install --skip-pty --skip-ripgrep --outdir="$BUILD"
 BIN="$BUILD/cli-linux-x64/bin/opencode-lite"
 test -x "$BIN"
 

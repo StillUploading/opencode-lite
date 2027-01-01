@@ -36,7 +36,7 @@ mkdir -p opencode-lite && tar -xzf opencode-lite-linux-x64.tar.gz -C opencode-li
 ./opencode-lite/opencode-lite /path/to/project
 ```
 
-The **v0.1.3** binary is **~116 MB uncompressed** (~46 MB compressed), built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
+The next binary is **~111 MB uncompressed** (~44 MB compressed), built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
 
 Compatibility: Linux x64 glibc.
 
@@ -87,7 +87,7 @@ Log files are ignored by Git (`*.log`, `log/`, `logs/`). Do not commit `.opencod
 
 Kept: terminal UI, local server, agent/session engine, OpenCode/OpenAI/Anthropic providers (+ compatible), essential tools, Code Mode (still present for now).
 
-Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds, Storybook, fff accelerator, embedded persistent PTY daemon, Photon image resizer, process-daemon build tooling, MCP support and dependencies, OIDC identity-provider login.
+Removed compared to upstream: desktop app, web UI/website/services, Rust implementations, VS Code SDK, plugin marketplace packages, LaTeX/Mermaid plugins, Claude Agent provider, browser plugin/tunnel, extra providers, iroh/machine transport, offline models.dev snapshot, extra locales/themes/sounds, Storybook, fff accelerator, embedded persistent PTY daemon, Photon image resizer, embedded ripgrep binary (uses system `rg` or auto-downloads on first use), process-daemon build tooling, MCP support and dependencies, OIDC identity-provider login.
 
 ## Compatibility notes
 
