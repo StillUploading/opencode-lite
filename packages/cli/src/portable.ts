@@ -9,7 +9,7 @@ const candidates = explicit
       path.join(process.cwd(), ".opencode-lite"),
     ]
 const root = candidates.find((candidate) => fs.existsSync(candidate))
-if (root && (explicit || !process.env.XDG_CONFIG_HOME)) {
+if (root) {
   process.env.OPENCODE_LITE_PORTABLE_DIR = root
   process.env.XDG_CONFIG_HOME = path.join(root, "config")
   process.env.XDG_DATA_HOME = path.join(root, "data")
