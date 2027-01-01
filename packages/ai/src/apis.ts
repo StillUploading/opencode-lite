@@ -5,7 +5,6 @@ import { GoogleInteractions } from "./protocols/google-interactions.js"
 import { MistralChat } from "./protocols/mistral-chat.js"
 import { OpenAIChat } from "./protocols/openai-chat.js"
 import { OpenAIEmbeddings } from "./protocols/openai-embeddings.js"
-import { OpenAIImages } from "./protocols/openai-images.js"
 import { OpenResponses } from "./protocols/open-responses.js"
 import { SystemOne } from "./protocols/system-one.js"
 
@@ -16,7 +15,6 @@ const messages: Api.Public<typeof AnthropicMessages.api> = AnthropicMessages.api
 const gemini: Api.Public<typeof Gemini.api> = Gemini.api
 const interactions: Api.Public<typeof GoogleInteractions.api> = GoogleInteractions.api
 const mistralChat: Api.Public<typeof MistralChat.api> = MistralChat.api
-const openAIImages: Api.Public<typeof OpenAIImages.api> = OpenAIImages.api
 const openAIEmbeddings: Api.Public<typeof OpenAIEmbeddings.api> = OpenAIEmbeddings.api
 const systemOne: Api.Public<typeof SystemOne.api> = SystemOne.api
 
@@ -31,7 +29,6 @@ export {
   gemini as Gemini,
   interactions as Interactions,
   mistralChat as MistralChat,
-  openAIImages as OpenAIImages,
   openAIEmbeddings as OpenAIEmbeddings,
   systemOne as SystemOne,
 }

@@ -49,6 +49,7 @@ bun install
 ./start.sh                 # portable TUI, state in ./.opencode-lite
 ./start.sh --help          # CLI help
 bun run check              # lint + typecheck
+bun run test:smoke         # isolated CLI/server/config smoke test
 bun run release:build      # build local release archive in dist/release
 ```
 

@@ -28,7 +28,8 @@
     "prepare": "husky",
     "random": "echo 'Random script'",
     "sso": "aws sso login --sso-session=opencode --no-browser",
-    "release:build": "bash script/build-release.sh"
+    "release:build": "bash script/build-release.sh",
+    "test:smoke": "bash script/smoke-test.sh"
   },
   "workspaces": {
     "packages": [
