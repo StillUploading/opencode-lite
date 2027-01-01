@@ -25,7 +25,7 @@ VERSION="$(run_bin --version)"
 HELP="$(run_bin --help)"
 [[ "$HELP" == *"OpenCode Lite command line interface"* ]] || { echo "bad help output" >&2; exit 1; }
 
-PORT="${SMOKE_PORT:-12499}"
+PORT="${SMOKE_PORT:-$((20000 + RANDOM % 20000))}"
 run_bin serve --port "$PORT" >"$TMP/serve.log" 2>&1 &
 PID=$!
 for _ in $(seq 1 80); do

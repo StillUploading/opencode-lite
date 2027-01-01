@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.4
+
+- Removed embedded ripgrep binary (uses system `rg` or downloads on first use); binary now ~110.7 MB (~44 MB archive).
+- Removed media provider protocols/APIs (image, video, audio, transcription, decision); kept language + embeddings.
+- Added automated smoke test (`bun run test:smoke`) and CI workflow (typecheck, lint, release build, isolated config/server check).
+- README updated with smoke test usage.
+
 ## v0.1.3
 
 - Removed MCP support, transports, CLI/server runtime wiring, and `@modelcontextprotocol/*` dependencies.

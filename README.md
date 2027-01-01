@@ -36,7 +36,7 @@ mkdir -p opencode-lite && tar -xzf opencode-lite-linux-x64.tar.gz -C opencode-li
 ./opencode-lite/opencode-lite /path/to/project
 ```
 
-The next binary is **~111 MB uncompressed** (~44 MB compressed), built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
+The **v0.1.4** binary is **~110.7 MB uncompressed** (~44 MB compressed), built with a Bun 1.4.2 compiled runtime without sourcemaps or bytecode. Its compatibility version is `2.7.0` so upstream API/version checks (including free models) do not request an update to the official binary.
 
 Compatibility: Linux x64 glibc.
 
@@ -92,7 +92,7 @@ Removed compared to upstream: desktop app, web UI/website/services, Rust impleme
 
 ## Compatibility notes
 
-- The CLI reports `opencode-lite v2.7.0` for API compatibility while the project release is `v0.1.3`.
+- The CLI reports `opencode-lite v2.7.0` for API compatibility while the project release is `v0.1.4`.
 - **Do not run `/update` or the upgrade command**: it is wired to upstream OpenCode and would install the official binary.
 - OpenCode Lite lives in its own config/data/state directories and service port; upstream OpenCode can run alongside it.
 - Credentials (including OpenCode Go) are stored in `opencode-lite.db` under `~/.local/share/opencode-lite/` (or `.opencode-lite/data/` in portable mode). There are no browser cookies. Logs are ignored by Git and may contain sensitive session metadata.
@@ -106,7 +106,7 @@ Removed compared to upstream: desktop app, web UI/website/services, Rust impleme
 
 ## Status
 
-Latest release: **[v0.1.3](https://github.com/StillUploading/opencode-lite/releases/tag/v0.1.3)**. OpenCode Lite is provided as-is. See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`LICENSE`](./LICENSE) for licensing.
+Latest release: **[v0.1.4](https://github.com/StillUploading/opencode-lite/releases/tag/v0.1.4)**. OpenCode Lite is provided as-is. See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`LICENSE`](./LICENSE) for licensing.
 
 ## Credits
 
