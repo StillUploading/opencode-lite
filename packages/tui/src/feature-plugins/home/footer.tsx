@@ -3,6 +3,7 @@ import { createMemo, Match, Show, Switch } from "solid-js"
 import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import { usePlugin } from "../../plugin/context"
 import { Slot } from "../../plugin/render"
+import { LITE_VERSION } from "../../lite-version"
 
 export function homeFooterVisibility(width: number) {
   return {
@@ -96,7 +97,7 @@ function View(props: { context: Plugin.Context }) {
         <box flexGrow={1} />
         <Show when={visibility().version}>
           <box flexShrink={0}>
-            <text fg={props.context.theme.text.muted}>{props.context.app.version}</text>
+            <text fg={props.context.theme.text.muted}>{props.context.app.version} · lite v{LITE_VERSION}</text>
           </box>
         </Show>
       </box>
