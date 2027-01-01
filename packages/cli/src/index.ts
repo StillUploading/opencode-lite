@@ -36,7 +36,7 @@ process.env.no_proxy = noProxy
 // The pane's OSC 7577 program resume token must not reach any child: the service, shells or session environments.
 delete process.env.OSC7577_TOKEN
 
-if (["doctor", "paths", "--paths", "init", "--check-config", "check-config"].includes(process.argv[2] ?? "")) {
+if (["doctor", "paths", "--paths", "init", "--check-config", "check-config", "prune", "update"].includes(process.argv[2] ?? "")) {
   const { runLiteCommand } = await import("./lite-commands")
   process.exit(await runLiteCommand(process.argv.slice(2)))
 }

@@ -1,6 +1,12 @@
 import fs from "node:fs"
 import path from "node:path"
 
+if (["1", "true", "yes"].includes((process.env.OPENCODE_LITE_OFFLINE ?? "").toLowerCase())) {
+  process.env.OPENCODE_LITE_OFFLINE = "1"
+  process.env.OPENCODE_DISABLE_AUTOUPDATE = "1"
+  process.env.OPENCODE_DISABLE_MODELS_FETCH = "1"
+}
+
 const explicit = process.env.OPENCODE_LITE_PORTABLE_DIR
 const candidates = explicit
   ? [path.resolve(explicit)]
